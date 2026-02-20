@@ -1,0 +1,195 @@
+Build a FULLY FUNCTIONAL futuristic AI-powered Text and Audio Generation Platform with a modern interactive frontend and scalable backend architecture.
+
+PROJECT NAME:
+NeuroVoice AI Studio
+
+GOAL:
+Create a professional web platform where users can generate intelligent AI text responses and instantly convert them into realistic speech audio with a futuristic dashboard interface.
+
+---
+
+TECH STACK (MANDATORY)
+
+Frontend:
+
+* React.js (Vite)
+* Tailwind CSS
+* Framer Motion animations
+* Glassmorphism + Neon futuristic UI
+* Responsive mobile-first design
+
+Backend:
+
+* Python FastAPI
+* REST API architecture
+* Async request handling
+
+AI SERVICES:
+
+* Text Generation using HuggingFace Transformers (FLAN-T5 / GPT-2)
+* Text-to-Speech using gTTS or Coqui TTS
+* Audio output format: MP3
+
+---
+
+CORE FEATURES
+
+1. FUTURISTIC LANDING PAGE
+
+* Animated gradient background
+* AI themed hero section
+* Typing animation headline
+* Smooth scroll navigation
+* Glassmorphic cards
+* Neon glowing buttons
+* Dark futuristic theme
+
+Sections:
+
+* Hero
+* Features
+* Live Generator
+* Audio Studio
+* Footer
+
+---
+
+2. AI TEXT GENERATION PANEL
+
+* Large prompt input area
+* Generate button with animation
+* Adjustable parameters:
+  • Temperature slider
+  • Creativity level
+  • Max tokens
+* Streaming output effect
+* Copy text button
+
+API:
+POST /generate-text
+
+---
+
+3. AUDIO GENERATION STUDIO
+
+* Convert generated text to speech
+* Voice selector dropdown
+* Play audio instantly
+* Pause/Resume controls
+* Download MP3 option
+* Waveform animation
+
+API:
+POST /generate-audio
+
+---
+
+4. SMART DASHBOARD
+
+* Sidebar navigation
+* Generation history
+* Saved outputs
+* Audio library
+* Status indicators
+
+---
+
+5. INTERACTIVE UX REQUIREMENTS
+
+* Loading animations
+* Skeleton loaders
+* Toast notifications
+* Error handling
+* Real-time response display
+* Smooth transitions
+
+---
+
+6. BACKEND STRUCTURE
+
+/backend
+main.py
+routes/
+text.py
+audio.py
+services/
+text_model.py
+tts_engine.py
+models/
+requirements.txt
+
+---
+
+7. FRONTEND STRUCTURE
+
+/frontend
+src/
+components/
+Navbar.jsx
+Generator.jsx
+AudioPlayer.jsx
+Sidebar.jsx
+pages/
+Home.jsx
+Dashboard.jsx
+App.jsx
+
+---
+
+8. API FUNCTIONALITY
+
+POST /generate-text
+Input:
+{
+"prompt": "text"
+}
+
+Response:
+{
+"generated_text": "AI response"
+}
+
+POST /generate-audio
+Input:
+{
+"text": "generated text"
+}
+
+Response:
+MP3 audio file
+
+---
+
+9. ADVANCED UI STYLE
+   Design inspiration:
+
+* ChatGPT
+* ElevenLabs
+* Midjourney
+* Cyberpunk dashboard
+
+Include:
+
+* glowing borders
+* blur effects
+* animated gradients
+* hover animations
+* motion transitions
+
+---
+
+10. DEPLOYMENT
+
+* Must run directly inside Replit
+* Auto-install dependencies
+* Single command startup
+* Public web URL enabled
+
+---
+
+EXPECTED RESULT
+
+A complete production-ready AI platform where:
+User enters prompt → AI generates text → Text converts to speech → Audio plays and downloads instantly through a futuristic interface.
+
+Ensure clean modular code suitable for final year major project submission.
