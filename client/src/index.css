@@ -31,123 +31,189 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-pulse-slow: pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-scanline: scanline 8s linear infinite;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--color-primary));
+  }
+
+  50% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 15px var(--color-primary));
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
 }
 
 :root {
-  /* Forced Dark/Cyberpunk Theme */
-  --background: 240 10% 4%;
-  --foreground: 0 0% 98%;
-  
-  --card: 240 10% 6%;
-  --card-foreground: 0 0% 98%;
-  
-  --popover: 240 10% 6%;
-  --popover-foreground: 0 0% 98%;
-  
-  --primary: 188 100% 50%; /* Neon Cyan */
-  --primary-foreground: 240 5.9% 10%;
-  
-  --secondary: 346 100% 50%; /* Neon Magenta */
+  /* Premium Futuristic Dark Theme */
+  --background: 230 25% 4%;
+  --foreground: 210 20% 98%;
+
+  --card: 230 25% 7%;
+  --card-foreground: 210 20% 98%;
+
+  --popover: 230 25% 7%;
+  --popover-foreground: 210 20% 98%;
+
+  --primary: 184 100% 50%;
+  /* Electric Cyan */
+  --primary-foreground: 230 25% 10%;
+
+  --secondary: 265 100% 65%;
+  /* Radiant Violet */
   --secondary-foreground: 0 0% 98%;
-  
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  
-  --accent: 278 100% 57%; /* Electric Purple */
+
+  --accent: 335 100% 60%;
+  /* Cyber Pink */
   --accent-foreground: 0 0% 98%;
-  
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  
-  --border: 240 3.7% 20%;
-  --input: 240 3.7% 15.9%;
-  --ring: 188 100% 50%;
-  
-  --radius: 0.5rem;
+
+  --muted: 230 15% 15%;
+  --muted-foreground: 230 10% 65%;
+
+  --border: 230 15% 18%;
+  --input: 230 15% 18%;
+  --ring: 184 100% 50%;
+
+  --radius: 0.75rem;
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border selection:bg-primary/30 selection:text-white;
   }
+
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    background-image: 
-      radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.05), transparent 35%),
-      radial-gradient(circle at 85% 30%, rgba(255, 0, 60, 0.05), transparent 35%),
-      linear-gradient(to bottom, rgba(10,10,12,0.9), rgba(5,5,8,1));
+    @apply bg-[#0B0F19] text-foreground font-sans antialiased overflow-x-hidden;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(0, 245, 255, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(123, 97, 255, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(255, 77, 157, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 0% 100%, rgba(0, 245, 255, 0.08) 0%, transparent 40%);
     background-attachment: fixed;
     min-height: 100vh;
   }
 }
 
+/* Glassmorphism Classes */
 .glass-panel {
-  @apply bg-card/40 backdrop-blur-xl border border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+  @apply bg-card/40 backdrop-blur-2xl border border-white/10;
+  box-shadow: 0 4px 32px 0 rgba(0, 0, 0, 0.4);
 }
 
+.glass-panel-heavy {
+  @apply bg-card/60 backdrop-blur-3xl border border-white/10;
+  box-shadow: 0 8px 48px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Neon Effects */
 .neon-border {
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), inset 0 0 10px rgba(0, 240, 255, 0.05);
-  border: 1px solid rgba(0, 240, 255, 0.3);
+  @apply border-primary/40;
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.1), inset 0 0 10px rgba(0, 245, 255, 0.05);
 }
 
-.neon-border-magenta {
-  box-shadow: 0 0 15px rgba(255, 0, 60, 0.15), inset 0 0 10px rgba(255, 0, 60, 0.05);
-  border: 1px solid rgba(255, 0, 60, 0.3);
+.neon-border-secondary {
+  @apply border-secondary/40;
+  box-shadow: 0 0 20px rgba(123, 97, 255, 0.1), inset 0 0 10px rgba(123, 97, 255, 0.05);
+}
+
+.neon-border-accent {
+  @apply border-accent/40;
+  box-shadow: 0 0 20px rgba(255, 77, 157, 0.1), inset 0 0 10px rgba(255, 77, 157, 0.05);
 }
 
 .neon-text {
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.5), 0 0 20px rgba(0, 245, 255, 0.2);
 }
 
-.neon-text-magenta {
-  text-shadow: 0 0 10px rgba(255, 0, 60, 0.6), 0 0 20px rgba(255, 0, 60, 0.3);
+.neon-text-secondary {
+  text-shadow: 0 0 10px rgba(123, 97, 255, 0.5), 0 0 20px rgba(123, 97, 255, 0.2);
 }
 
-.neon-text-purple {
-  text-shadow: 0 0 10px rgba(176, 38, 255, 0.6), 0 0 20px rgba(176, 38, 255, 0.3);
+/* Sidebar & Navigation */
+.nav-item-active {
+  @apply bg-primary/10 text-primary border-primary/30;
+  box-shadow: inset 0 0 15px rgba(0, 245, 255, 0.05);
 }
 
-.neon-button {
-  position: relative;
-  overflow: hidden;
+/* Grid & Particles */
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
-.neon-button::before {
+
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 245, 255, 0.02), transparent);
+  pointer-events: none;
+  z-index: 50;
+  animation: scanline 8s linear infinite;
+}
+
+/* Custom UI Components */
+.ai-input-box {
+  @apply bg-background/60 backdrop-blur-xl border border-white/10 rounded-2xl p-4 transition-all duration-300;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.ai-input-box:focus-within {
+  @apply border-primary/40 ring-1 ring-primary/20;
+}
+
+.status-pulse {
+  @apply relative flex h-2.5 w-2.5;
+}
+
+.status-pulse::before {
   content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(45deg, #00f0ff, #b026ff, #ff003c);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.6;
-  transition: opacity 0.3s ease;
+  @apply animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75;
 }
-.neon-button:hover::before {
-  opacity: 1;
+
+.status-pulse::after {
+  content: '';
+  @apply relative inline-flex rounded-full h-2.5 w-2.5 bg-primary;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: rgba(0,0,0,0.2);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--muted);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 240, 255, 0.5);
+  width: 6px;
+  height: 6px;
 }
 
-/* Data grid lines */
-.grid-lines {
-  background-image: 
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 30px 30px;
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/10 rounded-full transition-colors;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/40;
+}
+
+/* Framer Motion Helper Animations */
+.layout-transition {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Mic2, Sparkles, Play, ArrowRight, Activity, Cpu } from "lucide-react";
+import { Mic2, Sparkles, Play, ArrowRight, Activity, Cpu, AudioLines } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import heroBg from "@/assets/images/hero-bg.png";
 
